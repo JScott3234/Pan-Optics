@@ -1,6 +1,6 @@
 extends XRController3D
 
-# This should point to your CharacterBody3D node
+# Points to CharacterBody3D node
 @onready var player_body := $"../.." 
 
 func vector_2_input(input_name: String, value: Vector2) -> void:

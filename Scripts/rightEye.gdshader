@@ -1,7 +1,7 @@
 shader_type spatial;
 render_mode unshaded, cull_disabled, depth_test_disabled;
 
-// This creates a slot in the inspector for your Viewport Texture
+// Creates a slot in the inspector for Viewport Texture
 uniform sampler2D viewport_texture;
 
 void fragment() {
