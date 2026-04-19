@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cv6n3htxdq2r8"]
+
+[ext_resource type="Script" uid="uid://dxd2k5ps3goac" path="res://Scripts/collisionFollow.gd" id="1_jbc8r"]
+[ext_resource type="Script" uid="uid://ssnaxa1wiik7" path="res://Scripts/xrInitialize.gd" id="3_v6y08"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fe3a5"]
+radius = 0.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_fe3a5"]
+
+[node name="Rig" type="CharacterBody3D" unique_id=1461198452]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1772610778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_fe3a5")
+script = ExtResource("1_jbc8r")
+
+[node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=1463629766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="leftHand" type="XRController3D" parent="XROrigin3D" unique_id=223395327]
+tracker = &"left_hand"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/leftHand" unique_id=748367255]
+transform = Transform3D(0.075, 0, 0, 0, 0.03, 0, 0, 0, 0.075, 0, 0, 0)
+mesh = SubResource("SphereMesh_fe3a5")
+
+[node name="rightHand" type="XRController3D" parent="XROrigin3D" unique_id=1227316170]
+tracker = &"right_hand"
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="XROrigin3D/rightHand" unique_id=1877365093]
+transform = Transform3D(0.075, 0, 0, 0, 0.03, 0, 0, 0, 0.075, 0, 0, 0)
+mesh = SubResource("SphereMesh_fe3a5")
+
+[node name="head" type="XRCamera3D" parent="XROrigin3D" unique_id=406058373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+current = true
+
+[node name="Initialize" type="Node" parent="." unique_id=1422605999]
+script = ExtResource("3_v6y08")

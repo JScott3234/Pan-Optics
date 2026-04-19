@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://2ptjr3w7neqa"]
+
+[ext_resource type="Shader" uid="uid://c5q7en5to23cm" path="res://Scripts/leftEye.gdshader" id="1_66syd"]
+[ext_resource type="Script" uid="uid://d4it4fomxbtiy" path="res://Scripts/movement.gd" id="1_l4qfc"]
+[ext_resource type="Shader" uid="uid://ej52og1xss4s" path="res://Scripts/rightEye.gdshader" id="2_fe3a5"]
+[ext_resource type="Script" uid="uid://yqwkcsbm3cpy" path="res://Scripts/camera_control.gd" id="2_mqc6r"]
+[ext_resource type="Script" uid="uid://cnswr2jc0ea5r" path="res://Scripts/xr_left_controller.gd" id="2_xtwt5"]
+[ext_resource type="Script" uid="uid://ssnaxa1wiik7" path="res://Scripts/xrInitialize.gd" id="3_pe55f"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fe3a5"]
+radius = 0.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_fe3a5"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_fe3a5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fe3a5"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("1_66syd")
+shader_parameter/viewport_texture = SubResource("ViewportTexture_fe3a5")
+
+[sub_resource type="QuadMesh" id="QuadMesh_fe3a5"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_pe55f"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pe55f"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_fe3a5")
+shader_parameter/viewport_texture = SubResource("ViewportTexture_pe55f")
+
+[sub_resource type="QuadMesh" id="QuadMesh_pe55f"]
+
+[node name="Argus" type="CharacterBody3D" unique_id=1461198452]
+transform = Transform3D(0.88, 0, 0, 0, 0.88, 0, 0, 0, 0.88, 0, 0, 0)
+script = ExtResource("1_l4qfc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1772610778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_fe3a5")
+
+[node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=1463629766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("2_mqc6r")
+
+[node name="leftHand" type="XRController3D" parent="XROrigin3D" unique_id=223395327]
+tracker = &"left_hand"
+script = ExtResource("2_xtwt5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/leftHand" unique_id=748367255]
+transform = Transform3D(0.075, 0, 0, 0, 0.03, 0, 0, 0, 0.075, 0, 0, 0)
+mesh = SubResource("SphereMesh_fe3a5")
+
+[node name="rightHand" type="XRController3D" parent="XROrigin3D" unique_id=1227316170]
+tracker = &"right_hand"
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="XROrigin3D/rightHand" unique_id=1877365093]
+transform = Transform3D(0.075, 0, 0, 0, 0.03, 0, 0, 0, 0.075, 0, 0, 0)
+mesh = SubResource("SphereMesh_fe3a5")
+
+[node name="head" type="XRCamera3D" parent="XROrigin3D" unique_id=406058373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46917272, 0)
+current = true
+
+[node name="leftScreen" type="MeshInstance3D" parent="XROrigin3D/head" unique_id=871673366]
+visible = false
+material_override = SubResource("ShaderMaterial_fe3a5")
+mesh = SubResource("QuadMesh_fe3a5")
+
+[node name="rightScreen" type="MeshInstance3D" parent="XROrigin3D/head" unique_id=1556020194]
+visible = false
+material_override = SubResource("ShaderMaterial_pe55f")
+mesh = SubResource("QuadMesh_pe55f")
+
+[node name="leftEyeVP" type="SubViewport" parent="XROrigin3D/head" unique_id=1032012246]
+
+[node name="leftCam" type="Camera3D" parent="XROrigin3D/head/leftEyeVP" unique_id=431877456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+visible = false
+current = true
+
+[node name="rightEyeVP" type="SubViewport" parent="XROrigin3D/head" unique_id=1798708842]
+
+[node name="rightCam" type="Camera3D" parent="XROrigin3D/head/rightEyeVP" unique_id=561283694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+visible = false
+current = true
+
+[node name="Initialize" type="Node" parent="." unique_id=1422605999]
+script = ExtResource("3_pe55f")
+
+[connection signal="input_vector2_changed" from="XROrigin3D/leftHand" to="XROrigin3D/leftHand" method="vector_2_input"]
